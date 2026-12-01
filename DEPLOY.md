@@ -50,3 +50,7 @@ Bios live in the `PEOPLE` list used to build `team.html`. Until bios, background
 - [ ] Set up the booking link and form endpoint above, then send yourself a test request.
 - [ ] Add a phone number to the footer if you want calls.
 - [ ] Submit `https://cdcn-systems.com/sitemap.xml` in Google Search Console and create a Google Business Profile.
+
+## Editing products
+
+Products live in `data/products.json` and appear on the home page, the Sample Projects page and the footer. To edit them, open `https://cdcn-systems.com/admin.html`, add a GitHub fine-grained token (this repository only, Contents: Read and write) under "GitHub connection", make changes, then press "Save to live site". The admin page is not linked from the site and is hidden from search engines; without a token it can't change anything.

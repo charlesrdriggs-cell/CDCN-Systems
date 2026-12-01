@@ -1,0 +1,238 @@
+{
+  "products": [
+    {
+      "id": "stack",
+      "name": "Stack Check",
+      "category": "Software stack review",
+      "price": "From $2,500",
+      "priceNote": "by company size",
+      "duration": "3 weeks",
+      "hoursTarget": "4–6 h/wk",
+      "summary": "Map every tool you pay for, then keep, fix, cut or add.",
+      "ownerQuote": "I pay for nine tools and none of them talk to each other.",
+      "routingSays": "I pay for nine tools and none of them talk to each other.",
+      "routingBehind": "Double entry between phones, field service software, accounting and spreadsheets; licences nobody uses",
+      "description": "For owners paying for a pile of software who suspect half of it sits unused and the other half needs someone to re-key data between tools. We map it, price it, and tell you what to keep, fix, cut or add. We do not set up new tools in this engagement.",
+      "priceDetail": "",
+      "options": [],
+      "scope": [
+        "Every paid tool: field service software, phones, CRM, accounting, payroll, marketing, GPS, pricebook, forms",
+        "The handoffs between tools and who re-keys what",
+        "Not included: configuring or switching tools (that is Software Launch)"
+      ],
+      "activities": [
+        "Licence and invoice audit against actual logins",
+        "45-minute interviews with the owner, office or CSR lead, dispatcher, two techs and the bookkeeper",
+        "Follow one job from call to paid invoice and count every re-keying",
+        "Data check: duplicate customers, missing equipment history, unbilled jobs"
+      ],
+      "deliverables": [
+        "One-page map of your tools and how data moves",
+        "Keep, fix, cut or add verdict for each tool",
+        "Double-entry log in minutes per week",
+        "12-month roadmap ranked by hours back and cost",
+        "Vendor-neutral shortlist wherever a swap makes sense",
+        "60-minute readout with the owner"
+      ],
+      "measures": [
+        "Annual software spend you can cut",
+        "Office hours a week spent on double entry",
+        "Owner hours a week on admin and reporting",
+        "Target: find at least 5 removable office or owner hours a week"
+      ]
+    },
+    {
+      "id": "launch",
+      "name": "Software Launch",
+      "category": "One tool, done properly",
+      "price": "From $4,500",
+      "priceNote": "per tool, fixed",
+      "duration": "4 to 8 weeks",
+      "hoursTarget": "3–8 h/wk",
+      "summary": "One tool fully set up, your people trained, and still in use 30 days later.",
+      "ownerQuote": "We bought it last year and nobody uses it.",
+      "routingSays": "We bought it last year and nobody uses it.” or “I need online booking.",
+      "routingBehind": "A good tool set up badly, or one clear gap in the stack",
+      "description": "For owners who know the one tool they need, or who bought it and never got it working. We set up one tool fully: configured, data cleaned, people trained, and still in use 30 days later. You pay the software vendor directly.",
+      "priceDetail": "",
+      "options": [
+        {
+          "name": "Call capture and online booking",
+          "text": "Missed-call text-back and web booking that land straight on the board."
+        },
+        {
+          "name": "Memberships",
+          "text": "Plans, auto-renewals and tune-up scheduling in the field service software you already use."
+        },
+        {
+          "name": "Flat-rate pricebook",
+          "text": "A good-better-best pricebook your techs can present on a tablet."
+        },
+        {
+          "name": "Review requests",
+          "text": "Automatic review asks after paid jobs, with replies routed to the right person."
+        },
+        {
+          "name": "Digital field forms",
+          "text": "Photo checklists and commissioning forms that replace paper."
+        }
+      ],
+      "scope": [
+        "One tool or module, picked from the list above",
+        "Up to two connections to tools you already use",
+        "Not included: custom software (that is Custom App)"
+      ],
+      "activities": [
+        "Requirements sessions with the people who will use it",
+        "Setup, data migration and cleanup",
+        "Testing on real jobs, end to end",
+        "Recorded training for the office and the field",
+        "Go-live support on site, then 30 days of follow-up"
+      ],
+      "deliverables": [
+        "Live, configured tool with clean data",
+        "One-page SOP for each role",
+        "Recorded training library",
+        "Day-30 adoption report and KPI check"
+      ],
+      "measures": [
+        "Adoption: share of calls or jobs that go through the tool",
+        "The tool’s own number, such as booking rate, active memberships or reviews per month",
+        "Office and owner hours a week, measured at start, day 30 and day 90"
+      ]
+    },
+    {
+      "id": "app",
+      "name": "Custom App",
+      "category": "Purpose-built software",
+      "price": "From $6,000",
+      "priceNote": "build, plus hosting from $190/mo",
+      "duration": "6 to 10 weeks",
+      "hoursTarget": "5–10 h/wk",
+      "summary": "A small app for the one job no off-the-shelf tool does your way, like driveway quoting.",
+      "ownerQuote": "I write quotes at the kitchen table at 10 pm.",
+      "routingSays": "I write quotes at the kitchen table at 10 pm.",
+      "routingBehind": "Replacement and install quoting lives in the owner’s head and a spreadsheet",
+      "description": "For the one job no off-the-shelf tool does the way your shop works. We build small, focused apps that connect to the software you already have, not replacements for it.",
+      "priceDetail": "",
+      "options": [
+        {
+          "name": "Driveway Quote Builder",
+          "text": "Good-better-best replacement options from your pricebook, utility rebate (such as Mass Save) and financing math, photos and e-signature, pushed into your field service software."
+        },
+        {
+          "name": "Install QA checklist",
+          "text": "Photo-required steps, commissioning readings and supervisor sign-off before the crew leaves."
+        },
+        {
+          "name": "Owner Morning Report",
+          "text": "Yesterday’s numbers by text at 6 am: revenue, booking rate, callbacks, open estimates."
+        }
+      ],
+      "scope": [
+        "One app, up to two connections to your existing tools",
+        "The monthly fee covers hosting, fixes and small changes",
+        "You own your data, with a perpetual licence to use the app"
+      ],
+      "activities": [
+        "Ride along to see how quotes or checklists happen today",
+        "Two design workshops, then a clickable prototype by week 2",
+        "Build in two-week sprints with a demo each sprint",
+        "Pilot with two users, fix, then roll out to the team"
+      ],
+      "deliverables": [
+        "Working app in daily use",
+        "Admin guide and recorded training",
+        "60-day bug warranty",
+        "Before-and-after KPI readout"
+      ],
+      "measures": [
+        "Quote turnaround: site visit to quote sent",
+        "Close rate and average ticket on replacements",
+        "Hours a week the owner or comfort advisor spends building quotes",
+        "Callbacks on installs, for the QA app"
+      ]
+    },
+    {
+      "id": "tuneup",
+      "name": "Field Ops Tune-Up",
+      "category": "Field quality and efficiency",
+      "price": "From $9,000",
+      "priceNote": "Diagnostic, then Fix",
+      "duration": "6 + 10 weeks",
+      "hoursTarget": "6–10 h/wk",
+      "summary": "A six-week Diagnostic of dispatch, productivity and install quality, then a fix phase on the top leaks.",
+      "ownerQuote": "Callbacks are killing us.",
+      "routingSays": "Callbacks are killing us.” or “My techs only run three calls a day.",
+      "routingBehind": "Dispatch, truck stock, first-time fix and install quality",
+      "description": "Our deepest engagement. It starts with a six-week Diagnostic that can stand on its own, then a 10-week Fix phase on two or three of the leaks we found. It covers the field: dispatch, tech productivity, first-time fix and install quality.",
+      "priceDetail": "Diagnostic $9,000 on its own. Fix phase from $13,500.",
+      "options": [],
+      "scope": [
+        "Diagnostic: 12 months of job, call and financial data, plus time in the field",
+        "Fix areas: dispatch and drive time, first-time fix and truck stock, callbacks and install quality, tech time on paperwork",
+        "Booking, pricing, memberships and reviews can be Fix areas too"
+      ],
+      "activities": [
+        "Data pull and baseline scorecard",
+        "Four ride-alongs (two service, two install) and two days in dispatch",
+        "Root-cause review of your last 50 callbacks",
+        "Tech roundtable with no managers in the room",
+        "In Fix: new dispatch rules, truck stock list, QA checklist, weekly coaching"
+      ],
+      "deliverables": [
+        "Baseline scorecard and a leak map ranked by dollars and hours",
+        "Fix plan for the top three leaks",
+        "In Fix: written playbooks, weekly scorecard, final readout against the baseline"
+      ],
+      "measures": [
+        "Callback rate and first-time fix rate",
+        "Billable hours and jobs per tech per day",
+        "Drive time per job",
+        "Average ticket",
+        "Owner hours spent firefighting"
+      ]
+    },
+    {
+      "id": "hoursback",
+      "name": "Owner Hours Back",
+      "category": "Owner time",
+      "price": "$3,500",
+      "priceNote": "fixed",
+      "duration": "4 weeks",
+      "hoursTarget": "8+ h/wk",
+      "summary": "Measure where your week goes, then drop, hand off or automate the biggest time sinks.",
+      "ownerQuote": "I work 65 hours a week and still can't get to the important stuff.",
+      "routingSays": "I work 65 hours a week and still can’t get to the important stuff.",
+      "routingBehind": "Every decision and every escalation routes through the owner",
+      "description": "Built around the problem owners name first: no time. We measure where your week goes, then drop, hand off or automate the biggest time sinks. It is a good first engagement, because it frees you up for everything else.",
+      "priceDetail": "",
+      "options": [],
+      "scope": [
+        "Your recurring work, and the two or three people who interrupt you most",
+        "Not included: hiring a manager, though we write the role if you need one"
+      ],
+      "activities": [
+        "Two-week Owner Hours Ledger by text, three short prompts a day",
+        "Interviews with the people who escalate to you most",
+        "Sort every recurring task: drop, delegate, automate or keep",
+        "Set decision rights, such as who can approve what up to a dollar limit",
+        "Build the handoffs, then protect a weekly four-hour block for working on the business"
+      ],
+      "deliverables": [
+        "Owner Hours Ledger baseline",
+        "Drop, delegate and automate list",
+        "Decision-rights matrix",
+        "SOPs for the top three tasks you hand off",
+        "One automated report that replaces a manual one",
+        "Re-measure 30 days after handoff"
+      ],
+      "measures": [
+        "Owner hours a week, in total and by category",
+        "Hours working on the business versus in it",
+        "Interruptions per day",
+        "Target: 8 or more hours a week back at the 30-day re-measure"
+      ]
+    }
+  ]
+}

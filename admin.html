@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Products admin | CDCN FieldOps Systems</title>
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.adm{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.adm{grid-template-columns:minmax(0,1fr)}}
+.plist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.plist li{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 8px 8px 14px}
+.plist li.sel{border:2px solid var(--mid)}
+.plist .nm{font-weight:700;cursor:pointer;background:none;border:0;text-align:left;font:700 16px "Source Sans 3",sans-serif;color:var(--ink);padding:8px 0;min-height:44px}
+.plist .nm small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.ib{display:flex;gap:4px}
+.ib button,.tb{font:600 14px "Source Sans 3",sans-serif;min-width:40px;min-height:40px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;color:var(--ink)}
+.ib button:hover,.tb:hover{border-color:var(--mid)}
+.ib .del{color:#8a1c1c}
+.edit{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,30px)}
+.edit h2{font-size:28px}
+.hint{font-size:14px;color:var(--mute);margin:4px 0 0}
+.bar{position:sticky;bottom:0;background:var(--mid);color:#fff;padding:12px max(5vw,18px);display:flex;gap:12px;flex-wrap:wrap;align-items:center;z-index:5}
+.bar .msg{margin-right:auto;font-weight:600}
+.bar .btn{min-height:44px;padding:10px 18px}
+.dirty{color:var(--yel)}
+details.set{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 18px;margin-bottom:22px}
+details.set summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
+.empty{color:var(--mute);padding:30px;text-align:center;border:2px dashed var(--line);border-radius:12px}
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/logo-horizontal.png" width="640" height="192" alt="CDCN FieldOps Systems home"></a>
+  <nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="engagements.html">Sample Projects</a></nav>
+</div></header>
+
+<main class="band alt" style="min-height:80vh"><div class="wrap">
+  <h1 style="font-size:clamp(30px,4vw,44px)">Products admin</h1>
+  <p class="lede">Add, edit, reorder or delete the projects shown on the home page, the Sample Projects page and the footer. Saving updates the live site within a minute or two.</p>
+
+  <details class="set" id="settings">
+    <summary>GitHub connection <span id="conn" class="small"></span></summary>
+    <div class="fgrid" style="padding-bottom:16px">
+      <div><label for="s-repo">Repository</label><input id="s-repo" value="charlesrdriggs-cell/cdcn-systems"></div>
+      <div><label for="s-branch">Branch</label><input id="s-branch" value="main"></div>
+      <div class="full"><label for="s-token">GitHub access token</label><input id="s-token" type="password" autocomplete="off" placeholder="github_pat_...">
+        <p class="hint">Create a fine-grained token at github.com › Settings › Developer settings › Fine-grained tokens, for this repository only, with Contents: Read and write. It stays in this browser and is only sent to GitHub.</p></div>
+      <div class="full checks"><label><input type="checkbox" id="s-remember"> Remember the token on this computer</label></div>
+    </div>
+  </details>
+
+  <div class="adm">
+    <div>
+      <ul class="plist" id="plist"></ul>
+      <button class="btn btn-mid" type="button" id="add" style="width:100%;margin-top:12px">Add a product</button>
+    </div>
+    <form class="edit" id="form" novalidate>
+      <div class="empty" id="empty">Pick a product on the left, or add a new one.</div>
+      <div id="fields" hidden>
+        <h2 id="ftitle">Edit product</h2>
+        <div class="fgrid" style="margin-top:16px">
+          <div><label for="f-name">Name</label><input id="f-name" required></div>
+          <div><label for="f-id">Web address name</label><input id="f-id" pattern="[a-z0-9-]+" required><p class="hint">Lowercase letters, numbers and dashes. Used in links like engagements.html#stack.</p></div>
+          <div><label for="f-category">Category line</label><input id="f-category" placeholder="e.g. Software stack review"></div>
+          <div><label for="f-duration">Duration</label><input id="f-duration" placeholder="e.g. 4 to 8 weeks"></div>
+          <div><label for="f-price">Price</label><input id="f-price" placeholder="e.g. From $4,500"></div>
+          <div><label for="f-priceNote">Price note</label><input id="f-priceNote" placeholder="e.g. per tool, fixed"></div>
+          <div><label for="f-hoursTarget">Owner hours target <span class="opt">(optional)</span></label><input id="f-hoursTarget" placeholder="e.g. 4–6 h/wk"></div>
+          <div><label for="f-priceDetail">Price detail line <span class="opt">(optional)</span></label><input id="f-priceDetail"></div>
+          <div class="full"><label for="f-summary">Home page summary</label><input id="f-summary"><p class="hint">One sentence for the card on the home page.</p></div>
+          <div class="full"><label for="f-ownerQuote">What owners say <span class="opt">(optional)</span></label><input id="f-ownerQuote" placeholder="I write quotes at the kitchen table at 10 pm."><p class="hint">Shown on the home card. No quotation marks needed.</p></div>
+          <div class="full"><label for="f-routingSays">"Which one fits" table: what owners say <span class="opt">(optional)</span></label><input id="f-routingSays"></div>
+          <div class="full"><label for="f-routingBehind">"Which one fits" table: what is usually behind it <span class="opt">(optional)</span></label><input id="f-routingBehind"></div>
+          <div class="full"><label for="f-description">Full description</label><textarea id="f-description"></textarea></div>
+          <div class="full"><label for="f-options">"Pick one" options <span class="opt">(optional)</span></label><textarea id="f-options" placeholder="Option name | one-line description"></textarea><p class="hint">One per line: name, then a vertical bar, then the description.</p></div>
+          <div><label for="f-scope">Scope</label><textarea id="f-scope"></textarea><p class="hint">One item per line.</p></div>
+          <div><label for="f-activities">What we do</label><textarea id="f-activities"></textarea><p class="hint">One item per line.</p></div>
+          <div><label for="f-deliverables">What you keep</label><textarea id="f-deliverables"></textarea><p class="hint">One item per line.</p></div>
+          <div><label for="f-measures">How we measure it</label><textarea id="f-measures"></textarea><p class="hint">One item per line.</p></div>
+        </div>
+        <div class="ctas"><button class="btn btn-mid" type="submit">Apply changes</button><button class="btn btn-ghost" type="button" id="cancel" style="color:var(--mid)">Discard edits</button></div>
+      </div>
+    </form>
+  </div>
+</div></main>
+
+<div class="bar">
+  <span class="msg" id="msg" role="status">Loading products…</span>
+  <button class="btn btn-ghost" type="button" id="copy">Copy JSON</button>
+  <button class="btn btn-yel" type="button" id="save">Save to live site</button>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const F = ['name','id','category','duration','price','priceNote','hoursTarget','priceDetail','summary','ownerQuote','routingSays','routingBehind','description'];
+const LISTS = ['scope','activities','deliverables','measures'];
+let products = [], sel = -1, dirty = false, undo = null;
+const store = { get: k => { try { return localStorage.getItem(k) } catch (_) { return null } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v) } catch (_) {} } };
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const msg = (t, warn) => { $('msg').textContent = t; $('msg').className = 'msg' + (warn ? ' dirty' : ''); };
+const mark = () => { dirty = true; msg('Unsaved changes. Press "Save to live site" when you are done.', true); };
+const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'product';
+
+if (store.get('cdcn-token')) { $('s-token').value = store.get('cdcn-token'); $('s-remember').checked = true; }
+if (store.get('cdcn-repo')) $('s-repo').value = store.get('cdcn-repo');
+const conn = () => { $('conn').textContent = $('s-token').value ? '(token set)' : '(not connected: you can still edit and copy the JSON)'; };
+conn();
+$('s-token').addEventListener('input', () => { conn(); if ($('s-remember').checked) store.set('cdcn-token', $('s-token').value); });
+$('s-remember').addEventListener('change', e => store.set('cdcn-token', e.target.checked ? $('s-token').value : null));
+$('s-repo').addEventListener('change', e => store.set('cdcn-repo', e.target.value.trim()));
+
+const list = () => {
+  $('plist').innerHTML = products.length ? products.map((p, i) => `<li class="${i === sel ? 'sel' : ''}"><button type="button" class="nm" data-i="${i}">${esc(p.name)}<small>${esc(p.price)} · ${esc(p.duration)}</small></button>
+    <span class="ib"><button type="button" data-up="${i}" aria-label="Move ${esc(p.name)} up" ${i === 0 ? 'disabled' : ''}>↑</button><button type="button" data-down="${i}" aria-label="Move ${esc(p.name)} down" ${i === products.length - 1 ? 'disabled' : ''}>↓</button><button type="button" class="del" data-del="${i}" aria-label="Delete ${esc(p.name)}">Delete</button></span></li>`).join('')
+    : '<li><span class="small">No products yet.</span></li>';
+};
+const open = i => {
+  sel = i; list();
+  const p = products[i]; $('empty').hidden = !!p; $('fields').hidden = !p;
+  if (!p) return;
+  $('ftitle').textContent = p.name ? 'Edit ' + p.name : 'New product';
+  for (const k of F) $('f-' + k).value = p[k] || '';
+  for (const k of LISTS) $('f-' + k).value = (p[k] || []).join('\n');
+  $('f-options').value = (p.options || []).map(o => o.name + ' | ' + o.text).join('\n');
+};
+$('plist').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.i) open(+b.dataset.i);
+  if (b.dataset.up) { const i = +b.dataset.up; [products[i - 1], products[i]] = [products[i], products[i - 1]]; sel = sel === i ? i - 1 : sel === i - 1 ? i : sel; list(); mark(); }
+  if (b.dataset.down) { const i = +b.dataset.down; [products[i + 1], products[i]] = [products[i], products[i + 1]]; sel = sel === i ? i + 1 : sel === i + 1 ? i : sel; list(); mark(); }
+  if (b.dataset.del) {
+    const i = +b.dataset.del; undo = { p: products[i], i }; products.splice(i, 1); open(-1); mark();
+    $('msg').innerHTML = `Deleted ${esc(undo.p.name)}. <button type="button" class="tb" id="undo" style="margin-left:8px">Undo</button>`; $('msg').className = 'msg dirty';
+  }
+});
+$('msg').addEventListener('click', e => { if (e.target.id === 'undo' && undo) { products.splice(undo.i, 0, undo.p); undo = null; open(-1); mark(); } });
+$('add').addEventListener('click', () => {
+  products.push({ id: '', name: '', category: '', price: 'From $', priceNote: 'fixed', duration: '', hoursTarget: '', summary: '', ownerQuote: '', routingSays: '', routingBehind: '', description: '', priceDetail: '', options: [], scope: [], activities: [], deliverables: [], measures: [] });
+  open(products.length - 1); $('f-name').focus(); mark();
+});
+$('f-name').addEventListener('input', () => { const p = products[sel]; if (p && !p.id) $('f-id').value = slug($('f-name').value); });
+$('cancel').addEventListener('click', () => { const p = products[sel]; if (p && !p.name) { products.splice(sel, 1); open(-1); } else open(sel); });
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('f-name').value.trim(), id = slug($('f-id').value || name);
+  if (!name) { msg('Give the product a name first.', true); $('f-name').focus(); return; }
+  if (products.some((p, i) => i !== sel && p.id === id)) { msg(`Another product already uses "${id}". Pick a different web address name.`, true); $('f-id').focus(); return; }
+  const p = products[sel];
+  for (const k of F) p[k] = $('f-' + k).value.trim();
+  p.name = name; p.id = id; p.ownerQuote = p.ownerQuote.replace(/^[“"]|[”"]$/g, ''); p.routingSays = p.routingSays.replace(/^[“"]|[”"]$/g, '');
+  for (const k of LISTS) p[k] = $('f-' + k).value.split('\n').map(s => s.trim()).filter(Boolean);
+  p.options = $('f-options').value.split('\n').map(s => s.trim()).filter(Boolean).map(s => { const [n, ...t] = s.split('|'); return { name: n.trim(), text: t.join('|').trim() }; });
+  open(sel); mark();
+});
+
+const json = () => JSON.stringify({ products }, null, 2) + '\n';
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(json()); msg('JSON copied. Paste it over data/products.json in the GitHub repo to publish.'); }
+  catch (_) { msg('Copy was blocked by the browser. Use "Save to live site" instead.', true); }
+});
+const b64 = s => { const bytes = new TextEncoder().encode(s); let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b)); return btoa(bin); };
+const api = (path, opt = {}) => fetch(`https://api.github.com/repos/${$('s-repo').value.trim()}/contents/${path}`, { ...opt, headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + $('s-token').value.trim(), ...(opt.headers || {}) } });
+$('save').addEventListener('click', async () => {
+  if (!$('s-token').value.trim()) { $('settings').open = true; $('s-token').focus(); msg('Add a GitHub access token first, or use "Copy JSON".', true); return; }
+  const blank = products.find(p => !p.name || !p.id);
+  if (blank) { msg('One product has no name. Finish or delete it before saving.', true); return; }
+  msg('Saving to GitHub…');
+  try {
+    const br = $('s-branch').value.trim() || 'main';
+    const cur = await api(`data/products.json?ref=${encodeURIComponent(br)}`);
+    if (cur.status === 401 || cur.status === 403) throw new Error('GitHub refused the token. Check it has Contents: Read and write on this repository.');
+    const sha = cur.ok ? (await cur.json()).sha : undefined;
+    const r = await api('data/products.json', { method: 'PUT', body: JSON.stringify({ message: 'Update products from the admin page', content: b64(json()), sha, branch: br }) });
+    if (!r.ok) throw new Error(r.status === 409 ? 'Someone saved in the meantime. Reload this page and make your change again.' : 'GitHub said ' + r.status + '. Check the repository name and token.');
+    dirty = false; undo = null; msg('Saved. The live site updates within a minute or two.');
+  } catch (err) { msg(err.message.startsWith('GitHub') || err.message.startsWith('Someone') ? err.message : 'Could not reach GitHub from here. Use "Copy JSON" and paste it into data/products.json on GitHub.', true); }
+});
+window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+(async () => {
+  let data = null;
+  try { data = await (await fetch('data/products.json', { cache: 'no-cache' })).json(); } catch (_) {}
+  products = (data && data.products) || [];
+  list(); msg(products.length ? `${products.length} products loaded.` : 'Could not load products. Check data/products.json.', !products.length);
+})();
+}
+</script>
+</body>
+</html>
