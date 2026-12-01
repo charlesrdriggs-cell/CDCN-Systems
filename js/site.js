@@ -5,7 +5,7 @@ const CDCN = {
   // Calendly event links. When set, every "Schedule a Call" / "free 15-minute call" button opens callUrl,
   // and every "Book a Discovery Session" button opens sessionUrl, in a Calendly popup on the page.
   // Example: 'https://calendly.com/your-name/15min'. Leave blank to keep sending people to the Discovery page.
-  callUrl: 'https://calendly.com/charlie-driggs-cdcn-systems/90-minute-discovery-call',
+  callUrl: 'https://calendly.com/charlie-driggs-cdcn-systems/30min',
   sessionUrl: 'https://calendly.com/charlie-driggs-cdcn-systems/90-minute-discovery-call',
   // (older setting, unused)
   bookingUrl: '',
