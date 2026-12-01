@@ -17,8 +17,8 @@ const CDCN = {
   subscribeUrl: '',
   // HubSpot. hubspotPortalId (your Hub ID) turns on the tracking code. With a form ID set, that form's
   // submissions go straight into HubSpot as contacts. Form fields used: email, firstname, lastname, company, phone, city, message.
-  hubspotPortalId: '',
-  hubspotRegion: 'na1',          // 'eu1' if your HubSpot account is hosted in Europe
+  hubspotPortalId: '248216662',
+  hubspotRegion: 'na1',          // match your tracking code: js.hs-scripts.com = 'na1', js-na2... = 'na2', js-eu1... = 'eu1'
   hubspotFormId: '',             // Discovery / call request form
   hubspotSubscribeFormId: ''     // Case Studies subscribe form (email only)
 };
@@ -28,14 +28,15 @@ CDCN.hubspotSubmit = async (formId, fields) => {
   const hutk = (document.cookie.match(/(?:^|; )hubspotutk=([^;]+)/) || [])[1];
   const body = { fields: Object.entries(fields).filter(([, v]) => v).map(([name, value]) => ({ name, value: String(value) })),
     context: { pageUri: location.href, pageName: document.title, ...(hutk ? { hutk } : {}) } };
-  const host = CDCN.hubspotRegion === 'eu1' ? 'api-eu1.hsforms.com' : 'api.hsforms.com';
+  const rg = CDCN.hubspotRegion || 'na1', host = rg === 'na1' ? 'api.hsforms.com' : `api-${rg}.hsforms.com`;
   const r = await fetch(`https://${host}/submissions/v3/integration/submit/${CDCN.hubspotPortalId}/${formId}`,
     { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   if (!r.ok) throw new Error('HubSpot ' + r.status);
 };
 if (CDCN.hubspotPortalId) {
   const s = document.createElement('script'); s.id = 'hs-script-loader'; s.async = true; s.defer = true;
-  s.src = `https://js${CDCN.hubspotRegion === 'eu1' ? '-eu1' : ''}.hs-scripts.com/${CDCN.hubspotPortalId}.js`;
+  const rg = CDCN.hubspotRegion || 'na1';
+  s.src = `https://js${rg === 'na1' ? '' : '-' + rg}.hs-scripts.com/${CDCN.hubspotPortalId}.js`;
   document.head.appendChild(s);
 }
 
