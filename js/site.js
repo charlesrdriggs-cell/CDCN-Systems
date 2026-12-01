@@ -2,7 +2,12 @@
    Settings: fill these in when the accounts exist. Leave blank to fall back to email. */
 const CDCN = {
   email: 'Charlie.Driggs@CDCN-Systems.com',
-  // Scheduling link (Calendly, Cal.com, Google Calendar appointment page). Shows a "Pick a time" button when set.
+  // Calendly event links. When set, every "Schedule a Call" / "free 15-minute call" button opens callUrl,
+  // and every "Book a Discovery Session" button opens sessionUrl, in a Calendly popup on the page.
+  // Example: 'https://calendly.com/your-name/15min'. Leave blank to keep sending people to the Discovery page.
+  callUrl: 'https://calendly.com/charlie-driggs-cdcn-systems/90-minute-discovery-call',
+  sessionUrl: 'https://calendly.com/charlie-driggs-cdcn-systems/90-minute-discovery-call',
+  // (older setting, unused)
   bookingUrl: '',
   // Payment link for the $300 session (Stripe Payment Link, Square, QuickBooks). Shows a "Pay $300" button when set.
   paymentUrl: '',
@@ -135,6 +140,23 @@ const CDCN = {
       if (tls.length < 2) return;
       let i = 0;
       setInterval(() => { tls[i].classList.remove('on'); i = (i + 1) % tls.length; tls[i].classList.add('on'); }, 4000);
+    });
+  }
+}
+
+/* Calendly: open the call or session booking in a popup */
+{
+  const map = { call: CDCN.callUrl, session: CDCN.sessionUrl };
+  if (map.call || map.session) {
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://assets.calendly.com/assets/external/widget.css'; document.head.appendChild(css);
+    const js = document.createElement('script'); js.src = 'https://assets.calendly.com/assets/external/widget.js'; js.async = true; document.head.appendChild(js);
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href]'); if (!a) return;
+      const m = a.getAttribute('href').match(/^(?:discovery\.html)?#(call|session)$/);
+      const url = m && map[m[1]]; if (!url) return;
+      e.preventDefault();
+      if (window.Calendly) window.Calendly.initPopupWidget({ url });
+      else window.open(url, '_blank', 'noopener');
     });
   }
 }
