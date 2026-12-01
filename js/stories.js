@@ -63,6 +63,14 @@
     f.addEventListener('submit', e => {
       const email = f.querySelector('input[type=email]');
       if (!email.checkValidity()) { e.preventDefault(); email.reportValidity(); return; }
+      if (typeof CDCN !== 'undefined' && CDCN.hubspotPortalId && CDCN.hubspotSubscribeFormId) {
+        e.preventDefault();
+        const st = f.querySelector('.sub-status');
+        CDCN.hubspotSubmit(CDCN.hubspotSubscribeFormId, { email: email.value })
+          .then(() => { st.textContent = 'You are subscribed. Thank you.'; email.value = ''; })
+          .catch(() => { st.innerHTML = `That did not go through. Please email <a href="mailto:${esc(CDCN.email)}">${esc(CDCN.email)}</a> and we will add you.`; });
+        return;
+      }
       if (typeof CDCN !== 'undefined' && CDCN.subscribeUrl) { f.action = CDCN.subscribeUrl; f.method = 'post'; f.target = '_blank'; return; }
       e.preventDefault();
       const href = `mailto:${CDCN.email}?subject=${encodeURIComponent('Subscribe me to CDCN case studies and articles')}&body=${encodeURIComponent('Please add ' + email.value + ' to your list.')}`;

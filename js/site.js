@@ -14,8 +14,30 @@ const CDCN = {
   // Form endpoint (Formspree, Basin, Getform). When set, the form posts here instead of opening an email.
   formEndpoint: '',
   // Newsletter signup URL (Buttondown, Mailchimp or ConvertKit form action). Blank: the Subscribe form emails Charlie instead.
-  subscribeUrl: ''
+  subscribeUrl: '',
+  // HubSpot. hubspotPortalId (your Hub ID) turns on the tracking code. With a form ID set, that form's
+  // submissions go straight into HubSpot as contacts. Form fields used: email, firstname, lastname, company, phone, city, message.
+  hubspotPortalId: '',
+  hubspotRegion: 'na1',          // 'eu1' if your HubSpot account is hosted in Europe
+  hubspotFormId: '',             // Discovery / call request form
+  hubspotSubscribeFormId: ''     // Case Studies subscribe form (email only)
 };
+
+/* HubSpot: tracking code and form submissions */
+CDCN.hubspotSubmit = async (formId, fields) => {
+  const hutk = (document.cookie.match(/(?:^|; )hubspotutk=([^;]+)/) || [])[1];
+  const body = { fields: Object.entries(fields).filter(([, v]) => v).map(([name, value]) => ({ name, value: String(value) })),
+    context: { pageUri: location.href, pageName: document.title, ...(hutk ? { hutk } : {}) } };
+  const host = CDCN.hubspotRegion === 'eu1' ? 'api-eu1.hsforms.com' : 'api.hsforms.com';
+  const r = await fetch(`https://${host}/submissions/v3/integration/submit/${CDCN.hubspotPortalId}/${formId}`,
+    { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  if (!r.ok) throw new Error('HubSpot ' + r.status);
+};
+if (CDCN.hubspotPortalId) {
+  const s = document.createElement('script'); s.id = 'hs-script-loader'; s.async = true; s.defer = true;
+  s.src = `https://js${CDCN.hubspotRegion === 'eu1' ? '-eu1' : ''}.hs-scripts.com/${CDCN.hubspotPortalId}.js`;
+  document.head.appendChild(s);
+}
 
 {
   /* label stacked table cells for phones */
@@ -114,6 +136,16 @@ const CDCN = {
         if (vals.length && !lines.some(l => l.startsWith(k + ':'))) lines.push(`${k}: ${vals.join(', ')}`);
       }
       const company = fd.get('company') || 'my company';
+      if (CDCN.hubspotPortalId && CDCN.hubspotFormId) {
+        try {
+          const [firstname, ...rest] = String(fd.get('name') || '').trim().split(/\s+/);
+          await CDCN.hubspotSubmit(CDCN.hubspotFormId, { email: fd.get('email'), firstname, lastname: rest.join(' '),
+            company: fd.get('company'), phone: fd.get('phone'), city: fd.get('town'), message: lines.join('\n') });
+          form.reset();
+          show('<strong>Got it.</strong> We will reply within one business day to set a time.');
+          return;
+        } catch (_) { /* fall through */ }
+      }
       if (CDCN.formEndpoint) {
         try {
           const r = await fetch(CDCN.formEndpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
