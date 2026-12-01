@@ -220,3 +220,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--mid)}
 .chips{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 .chips li{margin:0;background:var(--alt);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:600}
 .pair td:first-child{width:22%}
+.quick{margin:18px 0 0;font-size:18px;font-weight:600;color:#fff}
+.quick a{color:var(--yel)!important;white-space:nowrap;font-weight:700}
+.quick-foot{color:#fff;font-weight:600}
+.site-foot .quick-foot a{color:var(--yel);white-space:nowrap}
+.plinks span{font-weight:600;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.plinks span a{white-space:nowrap}
