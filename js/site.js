@@ -18,8 +18,8 @@ const CDCN = {
   // HubSpot. hubspotPortalId (your Hub ID) turns on the tracking code. With a form ID set, that form's
   // submissions go straight into HubSpot as contacts. Form fields used: email, firstname, lastname, company, phone, city, message.
   hubspotPortalId: '248216662',
-  hubspotRegion: 'na1',          // match your tracking code: js.hs-scripts.com = 'na1', js-na2... = 'na2', js-eu1... = 'eu1'
-  hubspotFormId: '',             // Discovery / call request form
+  hubspotRegion: 'na2',          // match your tracking code: js.hs-scripts.com = 'na1', js-na2... = 'na2', js-eu1... = 'eu1'
+  hubspotFormId: 'c5488d35-8059-4153-a2a4-8342840b4e67',             // Discovery / call request form
   hubspotSubscribeFormId: ''     // Case Studies subscribe form (email only)
 };
 
@@ -28,10 +28,19 @@ CDCN.hubspotSubmit = async (formId, fields) => {
   const hutk = (document.cookie.match(/(?:^|; )hubspotutk=([^;]+)/) || [])[1];
   const body = { fields: Object.entries(fields).filter(([, v]) => v).map(([name, value]) => ({ name, value: String(value) })),
     context: { pageUri: location.href, pageName: document.title, ...(hutk ? { hutk } : {}) } };
-  const rg = CDCN.hubspotRegion || 'na1', host = rg === 'na1' ? 'api.hsforms.com' : `api-${rg}.hsforms.com`;
-  const r = await fetch(`https://${host}/submissions/v3/integration/submit/${CDCN.hubspotPortalId}/${formId}`,
-    { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-  if (!r.ok) throw new Error('HubSpot ' + r.status);
+  const rg = CDCN.hubspotRegion || 'na1';
+  const hosts = rg === 'na1' ? ['api.hsforms.com'] : [`api-${rg}.hsforms.com`, 'api.hsforms.com'];
+  let last;
+  for (const host of hosts) {
+    try {
+      const r = await fetch(`https://${host}/submissions/v3/integration/submit/${CDCN.hubspotPortalId}/${formId}`,
+        { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      if (r.ok) return;
+      last = new Error('HubSpot ' + r.status + ' ' + (await r.text()).slice(0, 300)); console.warn(last.message);
+      if (r.status === 400) break;
+    } catch (err) { last = err; }
+  }
+  throw last;
 };
 if (CDCN.hubspotPortalId) {
   const s = document.createElement('script'); s.id = 'hs-script-loader'; s.async = true; s.defer = true;
