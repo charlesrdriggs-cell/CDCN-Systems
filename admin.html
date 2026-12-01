@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Products admin | CDCN FieldOps Systems</title>
+<title>Site admin | CDCN FieldOps Systems</title>
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,15 +13,20 @@
 <style>
 .adm{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
 @media(max-width:900px){.adm{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 20px}
+.tabs button{font:700 16px "Source Sans 3",sans-serif;padding:10px 18px;min-height:44px;border-radius:999px;border:1.5px solid var(--mid);background:#fff;color:var(--mid);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--mid);color:#fff}
 .plist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .plist li{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 8px 8px 14px}
 .plist li.sel{border:2px solid var(--mid)}
-.plist .nm{font-weight:700;cursor:pointer;background:none;border:0;text-align:left;font:700 16px "Source Sans 3",sans-serif;color:var(--ink);padding:8px 0;min-height:44px}
+.plist .nm{cursor:pointer;background:none;border:0;text-align:left;font:700 16px "Source Sans 3",sans-serif;color:var(--ink);padding:8px 0;min-height:44px}
 .plist .nm small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.tag.pub{background:#dff3e4;color:#1d5e2c}.tag.draft{background:#eef2f7;color:#4a5568}
 .ib{display:flex;gap:4px}
-.ib button,.tb{font:600 14px "Source Sans 3",sans-serif;min-width:40px;min-height:40px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;color:var(--ink)}
+.ib button,.tb{font:600 14px "Source Sans 3",sans-serif;min-width:40px;min-height:40px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;color:var(--ink);padding:0 10px}
 .ib button:hover,.tb:hover{border-color:var(--mid)}
-.ib .del{color:#8a1c1c}
+.ib .del,.tb.del{color:#8a1c1c}
 .edit{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,30px)}
 .edit h2{font-size:28px}
 .hint{font-size:14px;color:var(--mute);margin:4px 0 0}
@@ -32,17 +37,24 @@
 details.set{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 18px;margin-bottom:22px}
 details.set summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
 .empty{color:var(--mute);padding:30px;text-align:center;border:2px dashed var(--line);border-radius:12px}
+.thumb{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.thumb img{height:56px;width:auto;max-width:140px;object-fit:contain;border:1px solid var(--line);border-radius:6px;background:#fff}
+.mrow{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:8px}
+.mrow select,.mrow input{min-height:44px}
+.up{display:inline-flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;border:1.5px dashed #AEB9C8;border-radius:8px;padding:10px 14px;min-height:44px;margin:0}
+.up input{position:absolute;opacity:0;width:1px;height:1px}
+.up:focus-within{outline:3px solid var(--yel)}
 </style>
 </head>
 <body>
 <header class="site-head"><div class="wrap">
   <a class="brand" href="index.html"><img src="assets/logo-horizontal.png" width="640" height="192" alt="CDCN FieldOps Systems home"></a>
-  <nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="engagements.html">Sample Projects</a></nav>
+  <nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="engagements.html">Sample Projects</a><a href="case-studies.html">Case Studies</a></nav>
 </div></header>
 
 <main class="band alt" style="min-height:80vh"><div class="wrap">
-  <h1 style="font-size:clamp(30px,4vw,44px)">Products admin</h1>
-  <p class="lede">Add, edit, reorder or delete the projects shown on the home page, the Sample Projects page and the footer. Saving updates the live site within a minute or two.</p>
+  <h1 style="font-size:clamp(30px,4vw,44px)">Site admin</h1>
+  <p class="lede">Edit products, client testimonials and articles. Nothing changes on the live site until you press "Save to live site". The Case Studies page stays out of the menu until at least one testimonial or article is marked Published.</p>
 
   <details class="set" id="settings">
     <summary>GitHub connection <span id="conn" class="small"></span></summary>
@@ -50,40 +62,22 @@ details.set summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44p
       <div><label for="s-repo">Repository</label><input id="s-repo" value="charlesrdriggs-cell/cdcn-systems"></div>
       <div><label for="s-branch">Branch</label><input id="s-branch" value="main"></div>
       <div class="full"><label for="s-token">GitHub access token</label><input id="s-token" type="password" autocomplete="off" placeholder="github_pat_...">
-        <p class="hint">Create a fine-grained token at github.com › Settings › Developer settings › Fine-grained tokens, for this repository only, with Contents: Read and write. It stays in this browser and is only sent to GitHub.</p></div>
+        <p class="hint">Fine-grained token for this repository only, with Contents: Read and write (github.com › Settings › Developer settings › Fine-grained tokens). It stays in this browser and is only sent to GitHub.</p></div>
       <div class="full checks"><label><input type="checkbox" id="s-remember"> Remember the token on this computer</label></div>
     </div>
   </details>
 
+  <div class="tabs" role="tablist" id="tabs"></div>
   <div class="adm">
     <div>
       <ul class="plist" id="plist"></ul>
-      <button class="btn btn-mid" type="button" id="add" style="width:100%;margin-top:12px">Add a product</button>
+      <button class="btn btn-mid" type="button" id="add" style="width:100%;margin-top:12px">Add</button>
     </div>
     <form class="edit" id="form" novalidate>
-      <div class="empty" id="empty">Pick a product on the left, or add a new one.</div>
+      <div class="empty" id="empty">Pick an item on the left, or add a new one.</div>
       <div id="fields" hidden>
-        <h2 id="ftitle">Edit product</h2>
-        <div class="fgrid" style="margin-top:16px">
-          <div><label for="f-name">Name</label><input id="f-name" required></div>
-          <div><label for="f-id">Web address name</label><input id="f-id" pattern="[a-z0-9-]+" required><p class="hint">Lowercase letters, numbers and dashes. Used in links like engagements.html#stack.</p></div>
-          <div><label for="f-category">Category line</label><input id="f-category" placeholder="e.g. Software stack review"></div>
-          <div><label for="f-duration">Duration</label><input id="f-duration" placeholder="e.g. 4 to 8 weeks"></div>
-          <div><label for="f-price">Price</label><input id="f-price" placeholder="e.g. From $4,500"></div>
-          <div><label for="f-priceNote">Price note</label><input id="f-priceNote" placeholder="e.g. per tool, fixed"></div>
-          <div><label for="f-hoursTarget">Owner hours target <span class="opt">(optional)</span></label><input id="f-hoursTarget" placeholder="e.g. 4–6 h/wk"></div>
-          <div><label for="f-priceDetail">Price detail line <span class="opt">(optional)</span></label><input id="f-priceDetail"></div>
-          <div class="full"><label for="f-summary">Home page summary</label><input id="f-summary"><p class="hint">One sentence for the card on the home page.</p></div>
-          <div class="full"><label for="f-ownerQuote">What owners say <span class="opt">(optional)</span></label><input id="f-ownerQuote" placeholder="I write quotes at the kitchen table at 10 pm."><p class="hint">Shown on the home card. No quotation marks needed.</p></div>
-          <div class="full"><label for="f-routingSays">"Which one fits" table: what owners say <span class="opt">(optional)</span></label><input id="f-routingSays"></div>
-          <div class="full"><label for="f-routingBehind">"Which one fits" table: what is usually behind it <span class="opt">(optional)</span></label><input id="f-routingBehind"></div>
-          <div class="full"><label for="f-description">Full description</label><textarea id="f-description"></textarea></div>
-          <div class="full"><label for="f-options">"Pick one" options <span class="opt">(optional)</span></label><textarea id="f-options" placeholder="Option name | one-line description"></textarea><p class="hint">One per line: name, then a vertical bar, then the description.</p></div>
-          <div><label for="f-scope">Scope</label><textarea id="f-scope"></textarea><p class="hint">One item per line.</p></div>
-          <div><label for="f-activities">What we do</label><textarea id="f-activities"></textarea><p class="hint">One item per line.</p></div>
-          <div><label for="f-deliverables">What you keep</label><textarea id="f-deliverables"></textarea><p class="hint">One item per line.</p></div>
-          <div><label for="f-measures">How we measure it</label><textarea id="f-measures"></textarea><p class="hint">One item per line.</p></div>
-        </div>
+        <h2 id="ftitle"></h2>
+        <div class="fgrid" id="fgrid" style="margin-top:16px"></div>
         <div class="ctas"><button class="btn btn-mid" type="submit">Apply changes</button><button class="btn btn-ghost" type="button" id="cancel" style="color:var(--mid)">Discard edits</button></div>
       </div>
     </form>
@@ -91,104 +85,189 @@ details.set summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44p
 </div></main>
 
 <div class="bar">
-  <span class="msg" id="msg" role="status">Loading products…</span>
+  <span class="msg" id="msg" role="status">Loading…</span>
   <button class="btn btn-ghost" type="button" id="copy">Copy JSON</button>
   <button class="btn btn-yel" type="button" id="save">Save to live site</button>
 </div>
 
 <script>
 {
+const SITE = 'https://cdcn-systems.com';
 const $ = id => document.getElementById(id);
-const F = ['name','id','category','duration','price','priceNote','hoursTarget','priceDetail','summary','ownerQuote','routingSays','routingBehind','description'];
-const LISTS = ['scope','activities','deliverables','measures'];
-let products = [], sel = -1, dirty = false, undo = null;
-const store = { get: k => { try { return localStorage.getItem(k) } catch (_) { return null } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v) } catch (_) {} } };
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const msg = (t, warn) => { $('msg').textContent = t; $('msg').className = 'msg' + (warn ? ' dirty' : ''); };
-const mark = () => { dirty = true; msg('Unsaved changes. Press "Save to live site" when you are done.', true); };
-const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'product';
+const slug = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'item';
+const today = () => new Date().toISOString().slice(0, 10);
 
+/* field: [key, label, type, required, hint, fullWidth]. types: text, area, lines, pairs, image, media, check, date */
+const COLS = {
+  products: { label: 'Products', one: 'product', file: 'data/products.json', key: 'products', title: 'name',
+    sub: p => `${p.price || ''} · ${p.duration || ''}`,
+    blank: () => ({ id: '', name: '', category: '', price: 'From $', priceNote: 'fixed', duration: '', hoursTarget: '', summary: '', ownerQuote: '', routingSays: '', routingBehind: '', description: '', priceDetail: '', options: [], scope: [], activities: [], deliverables: [], measures: [] }),
+    fields: [['name', 'Name', 'text', 1], ['id', 'Web address name', 'text', 1, 'Lowercase letters, numbers and dashes. Used in links like engagements.html#stack.'], ['category', 'Category line', 'text'], ['duration', 'Duration', 'text'], ['price', 'Price', 'text', 0, 'e.g. From $4,500'], ['priceNote', 'Price note', 'text'], ['hoursTarget', 'Owner hours target (optional)', 'text'], ['priceDetail', 'Price detail line (optional)', 'text'], ['summary', 'Home page summary', 'text', 0, 'One sentence for the home page card.', 1], ['ownerQuote', 'What owners say (optional)', 'text', 0, 'Shown on the home card. No quotation marks needed.', 1], ['routingSays', '"Which one fits" table: what owners say (optional)', 'text', 0, '', 1], ['routingBehind', '"Which one fits" table: what is usually behind it (optional)', 'text', 0, '', 1], ['description', 'Full description', 'area', 0, '', 1], ['options', '"Pick one" options (optional)', 'pairs', 0, 'One per line: name | description', 1], ['scope', 'Scope', 'lines', 0, 'One item per line.'], ['activities', 'What we do', 'lines', 0, 'One item per line.'], ['deliverables', 'What you keep', 'lines', 0, 'One item per line.'], ['measures', 'How we measure it', 'lines', 0, 'One item per line.']] },
+  testimonials: { label: 'Testimonials', one: 'testimonial', file: 'data/stories.json', key: 'testimonials', title: 'company',
+    sub: p => p.date || '',
+    blank: () => ({ id: '', published: false, date: today(), company: '', logo: '', person: '', quote: '', problem: '', results: [], resultsNote: 'Estimated, from the client’s own before-and-after numbers.', timeline: '', media: [] }),
+    fields: [['published', 'Published (shows on the live site)', 'check', 0, 'Only publish with the client’s written permission.', 1], ['company', 'Company name', 'text', 1], ['id', 'Web address name', 'text', 1], ['logo', 'Logo', 'image', 0, 'PNG or JPEG, ideally on a transparent or white background.', 1], ['person', 'Who said it (optional)', 'text', 0, 'e.g. Pat Smith, Owner'], ['date', 'Date', 'date'], ['quote', 'Quote (optional)', 'area', 0, 'In the client’s own words. No quotation marks needed.', 1], ['problem', 'The problems they wanted to solve', 'area', 0, 'Blank line between paragraphs. Lines starting with "- " become a list.', 1], ['results', 'Results', 'lines', 0, 'One per line, e.g. "$42,000 a year in recovered calls" or "9 owner hours a week back".', 1], ['resultsNote', 'Results footnote', 'text', 0, '', 1], ['timeline', 'Timeline', 'text', 0, 'e.g. 12 weeks, March to May 2027', 1], ['media', 'Photos and videos (optional)', 'media', 0, 'Upload JPEG, PNG or MP4 (under 25 MB), or paste a YouTube or Vimeo link.', 1]] },
+  articles: { label: 'Articles', one: 'article', file: 'data/stories.json', key: 'articles', title: 'title',
+    sub: p => p.date || '',
+    blank: () => ({ id: '', published: false, date: today(), title: '', author: 'Charlie Driggs', cover: '', summary: '', body: '' }),
+    fields: [['published', 'Published (shows on the live site)', 'check', 0, '', 1], ['title', 'Title', 'text', 1, '', 1], ['id', 'Web address name', 'text', 1], ['date', 'Date', 'date'], ['author', 'Author', 'text'], ['cover', 'Cover image (optional)', 'image', 0, 'Wide image, about 1600 × 900.', 1], ['summary', 'Summary', 'area', 0, 'Two sentences for the article list and the email.', 1], ['body', 'Article', 'area', 0, 'Blank line between paragraphs. "## " starts a heading, "- " a list item, **bold**, [link text](https://...).', 1]] }
+};
+const data = { 'data/products.json': null, 'data/stories.json': null };
+let tab = 'products', sel = -1, undo = null;
+const dirty = new Set();
+const items = () => data[COLS[tab].file][COLS[tab].key];
+
+const store = { get: k => { try { return localStorage.getItem(k) } catch (_) { return null } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v) } catch (_) {} } };
+const msg = (t, warn) => { $('msg').textContent = t; $('msg').className = 'msg' + (warn ? ' dirty' : ''); };
+const mark = () => { dirty.add(COLS[tab].file); msg('Unsaved changes. Press "Save to live site" when you are done.', true); };
 if (store.get('cdcn-token')) { $('s-token').value = store.get('cdcn-token'); $('s-remember').checked = true; }
 if (store.get('cdcn-repo')) $('s-repo').value = store.get('cdcn-repo');
-const conn = () => { $('conn').textContent = $('s-token').value ? '(token set)' : '(not connected: you can still edit and copy the JSON)'; };
+const conn = () => { $('conn').textContent = $('s-token').value ? '(token set)' : '(not connected: you can edit and copy, but not save or upload)'; };
 conn();
 $('s-token').addEventListener('input', () => { conn(); if ($('s-remember').checked) store.set('cdcn-token', $('s-token').value); });
 $('s-remember').addEventListener('change', e => store.set('cdcn-token', e.target.checked ? $('s-token').value : null));
 $('s-repo').addEventListener('change', e => store.set('cdcn-repo', e.target.value.trim()));
 
-const list = () => {
-  $('plist').innerHTML = products.length ? products.map((p, i) => `<li class="${i === sel ? 'sel' : ''}"><button type="button" class="nm" data-i="${i}">${esc(p.name)}<small>${esc(p.price)} · ${esc(p.duration)}</small></button>
-    <span class="ib"><button type="button" data-up="${i}" aria-label="Move ${esc(p.name)} up" ${i === 0 ? 'disabled' : ''}>↑</button><button type="button" data-down="${i}" aria-label="Move ${esc(p.name)} down" ${i === products.length - 1 ? 'disabled' : ''}>↓</button><button type="button" class="del" data-del="${i}" aria-label="Delete ${esc(p.name)}">Delete</button></span></li>`).join('')
-    : '<li><span class="small">No products yet.</span></li>';
+/* GitHub */
+const repo = () => $('s-repo').value.trim(), branch = () => $('s-branch').value.trim() || 'main', token = () => $('s-token').value.trim();
+const api = (path, opt = {}) => fetch(`https://api.github.com/repos/${repo()}/contents/${path}`, { ...opt, headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token(), ...(opt.headers || {}) } });
+const b64text = s => { const by = new TextEncoder().encode(s); let bin = ''; by.forEach(b => bin += String.fromCharCode(b)); return btoa(bin); };
+const putFile = async (path, b64, message) => {
+  const cur = await api(`${path}?ref=${encodeURIComponent(branch())}`);
+  if (cur.status === 401 || cur.status === 403) throw new Error('GitHub refused the token. Check it has Contents: Read and write on this repository.');
+  const sha = cur.ok ? (await cur.json()).sha : undefined;
+  const r = await api(path, { method: 'PUT', body: JSON.stringify({ message, content: b64, sha, branch: branch() }) });
+  if (!r.ok) throw new Error(r.status === 409 ? 'Someone saved in the meantime. Reload this page and make your change again.' : `GitHub said ${r.status} for ${path}.`);
 };
+const upload = async file => {
+  if (!token()) throw new Error('Add your GitHub token under "GitHub connection" to upload files.');
+  if (!/^(image\/(png|jpeg|webp|gif)|video\/(mp4|webm))$/.test(file.type)) throw new Error('Use a JPEG, PNG, WebP, GIF, MP4 or WebM file.');
+  if (file.size > 25 * 1024 * 1024) throw new Error('That file is over 25 MB. For long videos, upload to YouTube or Vimeo and paste the link.');
+  const ext = file.name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '');
+  const path = `assets/uploads/${Date.now().toString(36)}-${slug(file.name.replace(/\.[^.]+$/, ''))}.${ext}`;
+  const b64 = await new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(',')[1]); fr.onerror = no; fr.readAsDataURL(file); });
+  msg(`Uploading ${file.name}…`);
+  await putFile(path, b64, `Upload ${file.name} from the admin page`);
+  return path;
+};
+
+/* list and editor */
+const tabs = () => { $('tabs').innerHTML = Object.entries(COLS).map(([k, c]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${k === tab}">${c.label}</button>`).join(''); $('add').textContent = 'Add a ' + COLS[tab].one; };
+const list = () => {
+  const c = COLS[tab], L = items();
+  $('plist').innerHTML = L.length ? L.map((p, i) => `<li class="${i === sel ? 'sel' : ''}"><button type="button" class="nm" data-i="${i}">${esc(p[c.title] || '(untitled)')}${'published' in p ? `<span class="tag ${p.published ? 'pub' : 'draft'}">${p.published ? 'Published' : 'Draft'}</span>` : ''}<small>${esc(c.sub(p))}</small></button>
+    <span class="ib"><button type="button" data-up="${i}" aria-label="Move up" ${i === 0 ? 'disabled' : ''}>↑</button><button type="button" data-down="${i}" aria-label="Move down" ${i === L.length - 1 ? 'disabled' : ''}>↓</button><button type="button" class="del" data-del="${i}">Delete</button></span></li>`).join('')
+    : `<li><span class="small">No ${c.label.toLowerCase()} yet.</span></li>`;
+};
+const thumb = v => v ? `<span class="thumb">${/\.(png|jpe?g|webp|gif)$/i.test(v) && /^(assets\/|https:\/\/)/.test(v) ? `<img src="${esc(v)}" alt="">` : ''}<code>${esc(v)}</code></span>` : '';
+const mediaRows = arr => (arr || []).map((m, j) => `<div class="mrow"><select aria-label="Type"><option value="image"${m.type !== 'video' ? ' selected' : ''}>Image</option><option value="video"${m.type === 'video' ? ' selected' : ''}>Video</option></select><input aria-label="File path or link" value="${esc(m.src)}"><button type="button" class="tb del" data-mdel="${j}">Remove</button></div>`).join('');
 const open = i => {
   sel = i; list();
-  const p = products[i]; $('empty').hidden = !!p; $('fields').hidden = !p;
-  if (!p) return;
-  $('ftitle').textContent = p.name ? 'Edit ' + p.name : 'New product';
-  for (const k of F) $('f-' + k).value = p[k] || '';
-  for (const k of LISTS) $('f-' + k).value = (p[k] || []).join('\n');
-  $('f-options').value = (p.options || []).map(o => o.name + ' | ' + o.text).join('\n');
+  const c = COLS[tab], p = items()[i];
+  $('empty').hidden = !!p; $('fields').hidden = !p; if (!p) return;
+  $('ftitle').textContent = p[c.title] ? 'Edit ' + p[c.title] : 'New ' + c.one;
+  $('fgrid').innerHTML = c.fields.map(([k, lab, type, req, hint, full]) => {
+    const v = p[k], id = 'f-' + k, h = hint ? `<p class="hint">${esc(hint)}</p>` : '', cls = full || type === 'area' || type === 'media' ? ' class="full"' : '';
+    if (type === 'check') return `<div${cls}><div class="checks"><label><input type="checkbox" id="${id}" ${v ? 'checked' : ''}> ${esc(lab)}</label></div>${h}</div>`;
+    if (type === 'area' || type === 'lines' || type === 'pairs') {
+      const val = type === 'lines' ? (v || []).join('\n') : type === 'pairs' ? (v || []).map(o => o.name + ' | ' + o.text).join('\n') : (v || '');
+      return `<div${cls}><label for="${id}">${esc(lab)}</label><textarea id="${id}" style="${k === 'body' ? 'min-height:340px' : ''}">${esc(val)}</textarea>${h}</div>`;
+    }
+    if (type === 'image') return `<div${cls}><label for="${id}">${esc(lab)}</label><div class="subrow"><input id="${id}" value="${esc(v || '')}" placeholder="Upload a file, or paste assets/uploads/... or https://..."><label class="up">Upload<input type="file" accept="image/png,image/jpeg,image/webp" data-upfor="${id}"></label></div><div id="${id}-prev">${thumb(v)}</div>${h}</div>`;
+    if (type === 'media') return `<div${cls}><span style="display:block;font-weight:600;font-size:15.5px">${esc(lab)}</span><div id="media-rows">${mediaRows(v)}</div><div class="subrow" style="margin-top:10px"><label class="up">Upload photo or video<input type="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm" data-upmedia="1"></label><button type="button" class="tb" id="addlink">Add a video link</button></div>${h}</div>`;
+    return `<div${cls}><label for="${id}">${esc(lab)}</label><input id="${id}" type="${type === 'date' ? 'date' : 'text'}" value="${esc(v || '')}" ${req ? 'required' : ''}>${h}</div>`;
+  }).join('');
 };
+const readMedia = () => [...document.querySelectorAll('#media-rows .mrow')].map(r => ({ type: r.querySelector('select').value, src: r.querySelector('input').value.trim() })).filter(m => m.src && m.src !== 'https://');
+
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; tab = b.dataset.tab; undo = null; tabs(); open(-1); });
 $('plist').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
+  const b = e.target.closest('button'); if (!b) return; const L = items();
   if (b.dataset.i) open(+b.dataset.i);
-  if (b.dataset.up) { const i = +b.dataset.up; [products[i - 1], products[i]] = [products[i], products[i - 1]]; sel = sel === i ? i - 1 : sel === i - 1 ? i : sel; list(); mark(); }
-  if (b.dataset.down) { const i = +b.dataset.down; [products[i + 1], products[i]] = [products[i], products[i + 1]]; sel = sel === i ? i + 1 : sel === i + 1 ? i : sel; list(); mark(); }
-  if (b.dataset.del) {
-    const i = +b.dataset.del; undo = { p: products[i], i }; products.splice(i, 1); open(-1); mark();
-    $('msg').innerHTML = `Deleted ${esc(undo.p.name)}. <button type="button" class="tb" id="undo" style="margin-left:8px">Undo</button>`; $('msg').className = 'msg dirty';
-  }
+  if (b.dataset.up) { const i = +b.dataset.up; [L[i - 1], L[i]] = [L[i], L[i - 1]]; sel = sel === i ? i - 1 : sel === i - 1 ? i : sel; list(); mark(); }
+  if (b.dataset.down) { const i = +b.dataset.down; [L[i + 1], L[i]] = [L[i], L[i + 1]]; sel = sel === i ? i + 1 : sel === i + 1 ? i : sel; list(); mark(); }
+  if (b.dataset.del) { const i = +b.dataset.del; undo = { p: L[i], i, tab }; L.splice(i, 1); open(-1); mark();
+    $('msg').innerHTML = `Deleted ${esc(undo.p[COLS[tab].title] || 'item')}. <button type="button" class="tb" id="undo" style="margin-left:8px">Undo</button>`; $('msg').className = 'msg dirty'; }
 });
-$('msg').addEventListener('click', e => { if (e.target.id === 'undo' && undo) { products.splice(undo.i, 0, undo.p); undo = null; open(-1); mark(); } });
-$('add').addEventListener('click', () => {
-  products.push({ id: '', name: '', category: '', price: 'From $', priceNote: 'fixed', duration: '', hoursTarget: '', summary: '', ownerQuote: '', routingSays: '', routingBehind: '', description: '', priceDetail: '', options: [], scope: [], activities: [], deliverables: [], measures: [] });
-  open(products.length - 1); $('f-name').focus(); mark();
+$('msg').addEventListener('click', e => { if (e.target.id === 'undo' && undo && undo.tab === tab) { items().splice(undo.i, 0, undo.p); undo = null; open(-1); mark(); } });
+$('add').addEventListener('click', () => { items().push(COLS[tab].blank()); open(items().length - 1); const f = $('f-' + COLS[tab].title); if (f) f.focus(); mark(); });
+$('fgrid').addEventListener('input', e => {
+  const c = COLS[tab], p = items()[sel];
+  if (e.target.id === 'f-' + c.title && p && !p.id) $('f-id').value = slug(e.target.value);
+  if (e.target.id && $(e.target.id + '-prev')) $(e.target.id + '-prev').innerHTML = thumb(e.target.value.trim());
 });
-$('f-name').addEventListener('input', () => { const p = products[sel]; if (p && !p.id) $('f-id').value = slug($('f-name').value); });
-$('cancel').addEventListener('click', () => { const p = products[sel]; if (p && !p.name) { products.splice(sel, 1); open(-1); } else open(sel); });
+$('fgrid').addEventListener('click', e => {
+  if (e.target.dataset.mdel) e.target.closest('.mrow').remove();
+  if (e.target.id === 'addlink') { const m = readMedia(); m.push({ type: 'video', src: 'https://' }); $('media-rows').innerHTML = mediaRows(m); }
+});
+$('fgrid').addEventListener('change', async e => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  try {
+    const path = await upload(f);
+    if (e.target.dataset.upfor) { const inp = $(e.target.dataset.upfor); inp.value = path; $(inp.id + '-prev').innerHTML = thumb(path); }
+    if (e.target.dataset.upmedia) { const m = readMedia(); m.push({ type: f.type.startsWith('video') ? 'video' : 'image', src: path }); $('media-rows').innerHTML = mediaRows(m); }
+    msg(`Uploaded ${f.name}. Press "Apply changes", then "Save to live site".`, true);
+  } catch (err) { msg(err.message, true); }
+  e.target.value = '';
+});
+$('cancel').addEventListener('click', () => { const p = items()[sel], c = COLS[tab]; if (p && !p[c.title]) { items().splice(sel, 1); open(-1); } else open(sel); });
 $('form').addEventListener('submit', e => {
   e.preventDefault();
-  const name = $('f-name').value.trim(), id = slug($('f-id').value || name);
-  if (!name) { msg('Give the product a name first.', true); $('f-name').focus(); return; }
-  if (products.some((p, i) => i !== sel && p.id === id)) { msg(`Another product already uses "${id}". Pick a different web address name.`, true); $('f-id').focus(); return; }
-  const p = products[sel];
-  for (const k of F) p[k] = $('f-' + k).value.trim();
-  p.name = name; p.id = id; p.ownerQuote = p.ownerQuote.replace(/^[“"]|[”"]$/g, ''); p.routingSays = p.routingSays.replace(/^[“"]|[”"]$/g, '');
-  for (const k of LISTS) p[k] = $('f-' + k).value.split('\n').map(s => s.trim()).filter(Boolean);
-  p.options = $('f-options').value.split('\n').map(s => s.trim()).filter(Boolean).map(s => { const [n, ...t] = s.split('|'); return { name: n.trim(), text: t.join('|').trim() }; });
-  open(sel); mark();
+  const c = COLS[tab], p = items()[sel], t = $('f-' + c.title).value.trim(), id = slug($('f-id').value || t);
+  if (!t) { msg('Fill in the ' + c.fields.find(f => f[0] === c.title)[1].toLowerCase() + ' first.', true); $('f-' + c.title).focus(); return; }
+  if (items().some((x, i) => i !== sel && x.id === id)) { msg(`Another ${c.one} already uses "${id}". Pick a different web address name.`, true); $('f-id').focus(); return; }
+  for (const [k, , type] of c.fields) {
+    const el = $('f-' + k);
+    if (type === 'check') p[k] = el.checked;
+    else if (type === 'lines') p[k] = el.value.split('\n').map(s => s.trim()).filter(Boolean);
+    else if (type === 'pairs') p[k] = el.value.split('\n').map(s => s.trim()).filter(Boolean).map(s => { const [n, ...r] = s.split('|'); return { name: n.trim(), text: r.join('|').trim() }; });
+    else if (type === 'media') p[k] = readMedia();
+    else p[k] = el.value.trim();
+  }
+  p.id = id;
+  for (const k of ['ownerQuote', 'routingSays', 'quote']) if (typeof p[k] === 'string') p[k] = p[k].replace(/^[“"]|[”"]$/g, '');
+  open(sel); mark(); msg('Applied. Press "Save to live site" to publish.', true);
 });
 
-const json = () => JSON.stringify({ products }, null, 2) + '\n';
+/* save */
+const json = file => JSON.stringify(data[file], null, 2) + '\n';
+const xe = t => String(t ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const feed = () => {
+  const s = data['data/stories.json'];
+  const it = [...s.testimonials.filter(t => t.published).map(t => ({ title: 'Case study: ' + t.company, link: `${SITE}/case-studies.html#t-${t.id}`, date: t.date, desc: (t.results || []).join('. ') })),
+              ...s.articles.filter(a => a.published).map(a => ({ title: a.title, link: `${SITE}/case-studies.html#a-${a.id}`, date: a.date, desc: a.summary }))]
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>\n<title>CDCN FieldOps Systems: case studies and articles</title>\n<link>${SITE}/case-studies.html</link>\n<description>Client results and articles from CDCN FieldOps Systems.</description>\n` +
+    it.map(i => `<item><title>${xe(i.title)}</title><link>${xe(i.link)}</link><guid>${xe(i.link)}</guid>${i.date ? `<pubDate>${new Date(i.date + 'T12:00:00Z').toUTCString()}</pubDate>` : ''}<description>${xe(i.desc)}</description></item>`).join('\n') + '\n</channel></rss>\n';
+};
 $('copy').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(json()); msg('JSON copied. Paste it over data/products.json in the GitHub repo to publish.'); }
+  try { await navigator.clipboard.writeText(json(COLS[tab].file)); msg(`Copied. Paste it over ${COLS[tab].file} in the GitHub repo to publish.`); }
   catch (_) { msg('Copy was blocked by the browser. Use "Save to live site" instead.', true); }
 });
-const b64 = s => { const bytes = new TextEncoder().encode(s); let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b)); return btoa(bin); };
-const api = (path, opt = {}) => fetch(`https://api.github.com/repos/${$('s-repo').value.trim()}/contents/${path}`, { ...opt, headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + $('s-token').value.trim(), ...(opt.headers || {}) } });
 $('save').addEventListener('click', async () => {
-  if (!$('s-token').value.trim()) { $('settings').open = true; $('s-token').focus(); msg('Add a GitHub access token first, or use "Copy JSON".', true); return; }
-  const blank = products.find(p => !p.name || !p.id);
-  if (blank) { msg('One product has no name. Finish or delete it before saving.', true); return; }
+  if (!token()) { $('settings').open = true; $('s-token').focus(); msg('Add a GitHub access token first, or use "Copy JSON".', true); return; }
+  if (!dirty.size) { msg('Nothing to save.'); return; }
+  for (const c of Object.values(COLS)) { if (data[c.file][c.key].some(p => !p[c.title] || !p.id)) { msg(`One of the ${c.label.toLowerCase()} has no title. Finish or delete it before saving.`, true); return; } }
   msg('Saving to GitHub…');
   try {
-    const br = $('s-branch').value.trim() || 'main';
-    const cur = await api(`data/products.json?ref=${encodeURIComponent(br)}`);
-    if (cur.status === 401 || cur.status === 403) throw new Error('GitHub refused the token. Check it has Contents: Read and write on this repository.');
-    const sha = cur.ok ? (await cur.json()).sha : undefined;
-    const r = await api('data/products.json', { method: 'PUT', body: JSON.stringify({ message: 'Update products from the admin page', content: b64(json()), sha, branch: br }) });
-    if (!r.ok) throw new Error(r.status === 409 ? 'Someone saved in the meantime. Reload this page and make your change again.' : 'GitHub said ' + r.status + '. Check the repository name and token.');
-    dirty = false; undo = null; msg('Saved. The live site updates within a minute or two.');
-  } catch (err) { msg(err.message.startsWith('GitHub') || err.message.startsWith('Someone') ? err.message : 'Could not reach GitHub from here. Use "Copy JSON" and paste it into data/products.json on GitHub.', true); }
+    for (const f of [...dirty]) {
+      await putFile(f, b64text(json(f)), `Update ${f} from the admin page`);
+      if (f === 'data/stories.json') await putFile('feed.xml', b64text(feed()), 'Update feed from the admin page');
+      dirty.delete(f);
+    }
+    undo = null; msg('Saved. The live site updates within a minute or two.');
+  } catch (err) { msg(/GitHub|Someone/.test(err.message) ? err.message : 'Could not reach GitHub from here. Use "Copy JSON" and paste it into the file on GitHub.', true); }
 });
-window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('beforeunload', e => { if (dirty.size) { e.preventDefault(); e.returnValue = ''; } });
 
 (async () => {
-  let data = null;
-  try { data = await (await fetch('data/products.json', { cache: 'no-cache' })).json(); } catch (_) {}
-  products = (data && data.products) || [];
-  list(); msg(products.length ? `${products.length} products loaded.` : 'Could not load products. Check data/products.json.', !products.length);
+  for (const f of Object.keys(data)) { try { data[f] = await (await fetch(f, { cache: 'no-cache' })).json(); } catch (_) { data[f] = null; } }
+  data['data/products.json'] = data['data/products.json'] || { products: [] };
+  data['data/stories.json'] = Object.assign({ testimonials: [], articles: [] }, data['data/stories.json'] || {});
+  tabs(); open(-1);
+  const s = data['data/stories.json'];
+  msg(`${items().length} products, ${s.testimonials.length} testimonials and ${s.articles.length} articles loaded.`);
 })();
 }
 </script>

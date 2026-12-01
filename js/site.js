@@ -7,7 +7,9 @@ const CDCN = {
   // Payment link for the $300 session (Stripe Payment Link, Square, QuickBooks). Shows a "Pay $300" button when set.
   paymentUrl: '',
   // Form endpoint (Formspree, Basin, Getform). When set, the form posts here instead of opening an email.
-  formEndpoint: ''
+  formEndpoint: '',
+  // Newsletter signup URL (Buttondown, Mailchimp or ConvertKit form action). Blank: the Subscribe form emails Charlie instead.
+  subscribeUrl: ''
 };
 
 {

@@ -54,3 +54,11 @@ Bios live in the `PEOPLE` list used to build `team.html`. Until bios, background
 ## Editing products
 
 Products live in `data/products.json` and appear on the home page, the Sample Projects page and the footer. To edit them, open `https://cdcn-systems.com/admin.html`, add a GitHub fine-grained token (this repository only, Contents: Read and write) under "GitHub connection", make changes, then press "Save to live site". The admin page is not linked from the site and is hidden from search engines; without a token it can't change anything.
+
+## Case studies, articles and subscribers
+
+Testimonials and articles live in `data/stories.json` and are edited on the same admin page (Testimonials and Articles tabs). The Case Studies page and its menu link stay hidden until at least one item is marked Published. Saving also rebuilds `feed.xml`, the RSS feed of everything published.
+
+Uploads (logos, photos, MP4 videos under 25 MB) go into `assets/uploads/` in the repo. Put longer videos on YouTube or Vimeo and paste the link.
+
+Email subscribers: create a free Buttondown account (buttondown.com), turn on "RSS-to-email" pointed at https://cdcn-systems.com/feed.xml so subscribers get an email whenever something is published, then paste the form address `https://buttondown.com/api/emails/embed-subscribe/YOUR-USERNAME` into `subscribeUrl` in `js/site.js`. Until then, the Subscribe form sends a request to Charlie's email. Mailchimp and ConvertKit work the same way.
