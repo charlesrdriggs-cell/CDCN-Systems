@@ -111,7 +111,7 @@ const COLS = {
   articles: { label: 'Articles', one: 'article', file: 'data/stories.json', key: 'articles', title: 'title',
     sub: p => p.date || '',
     blank: () => ({ id: '', published: false, date: today(), title: '', author: 'Charlie Driggs', cover: '', summary: '', body: '' }),
-    fields: [['published', 'Published (shows on the live site)', 'check', 0, '', 1], ['title', 'Title', 'text', 1, '', 1], ['id', 'Web address name', 'text', 1], ['date', 'Date', 'date'], ['author', 'Author', 'text'], ['cover', 'Cover image (optional)', 'image', 0, 'Wide image, about 1600 × 900.', 1], ['summary', 'Summary', 'area', 0, 'Two sentences for the article list and the email.', 1], ['body', 'Article', 'area', 0, 'Blank line between paragraphs. "## " starts a heading, "- " a list item, **bold**, [link text](https://...).', 1]] }
+    fields: [['published', 'Published (shows on the live site)', 'check', 0, '', 1], ['title', 'Title', 'text', 1, '', 1], ['id', 'Web address name', 'text', 1], ['date', 'Date', 'date'], ['author', 'Author', 'text'], ['cover', 'Cover image (optional)', 'image', 0, 'Wide image, about 1600 × 900.', 1], ['summary', 'Summary', 'area', 0, 'Two sentences for the article list and the email.', 1], ['body', 'Article', 'area', 0, 'Blank line between paragraphs. "## " starts a heading, "- " a list item, **bold**, [link text](https://...), and ![caption](https://image-link) on its own line adds a picture.', 1]] }
 };
 const data = { 'data/products.json': null, 'data/stories.json': null };
 let tab = 'products', sel = -1, undo = null;

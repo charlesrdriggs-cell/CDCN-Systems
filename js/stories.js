@@ -3,10 +3,12 @@
   const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const safeUrl = u => /^(https:\/\/|assets\/uploads\/)[^\s"'<>]+$/.test(u || '') ? u : '';
   const fmtDate = d => { try { return d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : ''; } catch (_) { return d; } };
-  /* tiny formatter: blank line = paragraph, "## " heading, "- " list, **bold**, [text](https://link) */
+  /* tiny formatter: blank line = paragraph, "## " heading, "- " list, "![caption](https://image)" on its own line = picture, **bold**, [text](https://link) */
   const inline = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" rel="noopener">$1</a>');
   const md = src => String(src || '').split(/\n\s*\n/).map(b => {
     const lines = b.trim().split('\n');
+    const img = lines.length === 1 && lines[0].match(/^!\[([^\]]*)\]\(([^\s)]+)\)$/);
+    if (img && safeUrl(img[2])) return `<figure><img src="${esc(safeUrl(img[2]))}" alt="${esc(img[1])}" loading="lazy">${img[1] ? `<figcaption>${esc(img[1])}</figcaption>` : ''}</figure>`;
     if (lines[0].startsWith('## ')) return `<h2>${inline(lines[0].slice(3))}</h2>` + (lines.length > 1 ? `<p>${inline(lines.slice(1).join(' '))}</p>` : '');
     if (lines.every(l => /^\s*-\s+/.test(l))) return '<ul>' + lines.map(l => `<li>${inline(l.replace(/^\s*-\s+/, ''))}</li>`).join('') + '</ul>';
     return `<p>${inline(lines.join(' '))}</p>`;

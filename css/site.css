@@ -256,6 +256,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--mid)}
 .cover{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
 .prose{max-width:70ch;font-size:18px}
 .prose h2{font-size:26px;margin:28px 0 10px}
+.prose figure{margin:28px 0}
+.prose figure img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;background:var(--mid)}
+.prose figcaption{font-size:14px;color:var(--mute);margin-top:8px}
 .gallery>a{align-self:start;justify-self:start}
 /* problem guide */
 #guide form{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;margin-top:24px}
