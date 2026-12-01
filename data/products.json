@@ -233,6 +233,43 @@
         "Interruptions per day",
         "Target: 8 or more hours a week back at the 30-day re-measure"
       ]
+    },
+    {
+      "id": "gnarly",
+      "name": "Gnarly Problem",
+      "category": "Custom project",
+      "price": "Custom quote",
+      "priceNote": "fixed, agreed up front",
+      "duration": "Timeline varies",
+      "hoursTarget": "Set per project",
+      "summary": "The gnarly problem you don’t have time to fix. Tell us what it is, and we scope it, price it and fix it with your team.",
+      "ownerQuote": "I know exactly what is broken. I just never have time to fix it.",
+      "routingSays": "I know what is broken. I just never have time to fix it.",
+      "routingBehind": "A stubborn, one-off problem that does not fit a standard project and keeps sliding to next month",
+      "description": "For the problem that has been on your list for a year: the warranty claims nobody files, the inventory that never matches, the handoff between sales and install that keeps dropping things, the report you rebuild by hand every month. You tell us what it is, we scope it in writing with a fixed price and a timeline, then roll up our sleeves and fix it with your team.",
+      "priceDetail": "Priced after we understand the problem, usually in the Discovery Session. Fixed fee, written down before we start, sized to your budget.",
+      "options": [],
+      "scope": [
+        "One clearly defined problem, agreed in writing before we start",
+        "Whatever it takes to fix it: process, tools, training, reporting",
+        "Not included: open-ended retainer work (that is the Ops Partner retainer)"
+      ],
+      "activities": [
+        "Walk the problem with the people who live with it",
+        "Find the root cause, not just the symptom",
+        "Build and test the fix alongside your team",
+        "Write it down so it stays fixed"
+      ],
+      "deliverables": [
+        "A written scope with a fixed price and timeline",
+        "The fix itself, in place and in use",
+        "Short how-to or training material for your team",
+        "A before-and-after measure of the problem"
+      ],
+      "measures": [
+        "The measure we agree on up front, such as hours, dollars, errors or return visits",
+        "Owner hours a week the problem was costing you"
+      ]
     }
   ]
 }

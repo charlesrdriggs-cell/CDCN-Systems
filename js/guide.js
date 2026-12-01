@@ -4,6 +4,10 @@
   const box = document.getElementById('guide');
   if (box) {
     const RULES = [
+      { id: 'gnarly',
+        words: ['gnarly', 'time to fix', 'never have time to fix', 'been meaning', 'on my list', 'for a year', 'for years', 'keeps coming up', 'never get to', 'never got to', 'one thing', 'stubborn', 'headache', 'mess', 'broken', 'workaround', 'by hand every', 'inventory', 'warranty claim', 'rebuild'],
+        hear: 'Every shop has one of these: the problem everyone knows about, that keeps sliding to next month because the day job always wins. Carrying it around is its own kind of tiring.',
+        leak: 'These are often the best place to start, because the fix is usually clear once someone has the time to dig in. That is exactly what we bring.' },
       { id: 'hoursback',
         words: ['hours a week', 'nights', 'weekend', 'burn', 'exhaust', 'tired', 'bottleneck', 'through me', 'step away', 'vacation', 'no time', 'never have time', 'firefight', 'delegate', 'interrupt', 'everything', 'myself', '60 hours', '65 hours', '70 hours', 'family', 'stress', 'overwhelm'],
         hear: 'It sounds like the business is running you, and every question, decision and fire still lands on your desk. That is exhausting, and it is one of the most common things we hear from owners who have grown fast.',
@@ -25,7 +29,7 @@
         hear: 'Paying for a pile of software that does not talk to each other is a quiet drain: money every month, and hours of someone retyping the same job.',
         leak: 'Typically a few tools overlap, a couple go unused, and the handoffs between them are done by hand.' }
     ];
-    const CHIPS = ['We miss calls after hours', 'Too many return visits', 'Quoting eats my nights', 'Our software doesn’t talk to each other', 'I can’t step away from the business', 'My techs only run a few calls a day'];
+    const CHIPS = ['We miss calls after hours', 'Too many return visits', 'Quoting eats my nights', 'Our software doesn’t talk to each other', 'A gnarly problem I never have time to fix', 'I can’t step away from the business', 'My techs only run a few calls a day'];
     const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const $ = s => box.querySelector(s);
     let products = [];
