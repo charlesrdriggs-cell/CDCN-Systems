@@ -257,3 +257,21 @@ input:focus,select:focus,textarea:focus{border-color:var(--mid)}
 .prose{max-width:70ch;font-size:18px}
 .prose h2{font-size:26px;margin:28px 0 10px}
 .gallery>a{align-self:start;justify-self:start}
+/* problem guide */
+#guide form{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;margin-top:24px}
+#guide label{display:block;font-weight:700;margin-bottom:8px}
+.g-chips{margin:4px 0 20px}
+.g-chips li{background:none;border:0;padding:0}
+.chip{min-height:44px;background:#fff;border:1.5px solid var(--steel);border-radius:999px;padding:8px 16px;font:600 15px/1.2 "Source Sans 3",system-ui,sans-serif;color:var(--mid);cursor:pointer}
+.chip:hover{border-color:var(--mid);background:var(--alt)}
+.g-out{margin-top:24px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--yel);border-radius:12px;padding:24px}
+.g-out:focus{outline:none}
+.g-hear{font-size:19px;font-weight:600;color:var(--mid)}
+.g-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:20px 0}
+.g-card{border:1px solid var(--line);border-radius:10px;padding:18px;background:var(--alt)}
+.g-card h3{margin:4px 0 8px}
+.g-card .kind{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--harbor);margin:0}
+.g-meta{color:var(--ink)}
+.g-out .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+#guide-sec .wrap>*{max-width:860px}
+.g-out{scroll-margin-top:100px}
