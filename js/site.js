@@ -20,7 +20,7 @@ const CDCN = {
   hubspotPortalId: '248216662',
   hubspotRegion: 'na2',          // match your tracking code: js.hs-scripts.com = 'na1', js-na2... = 'na2', js-eu1... = 'eu1'
   hubspotFormId: 'c5488d35-8059-4153-a2a4-8342840b4e67',             // Discovery / call request form
-  hubspotSubscribeFormId: ''     // Case Studies subscribe form (email only)
+  hubspotSubscribeFormId: '63e68aeb-31be-4d59-9dd0-d6d9d8e17f0b'     // Case Studies subscribe form (email only)
 };
 
 /* HubSpot: tracking code and form submissions */
