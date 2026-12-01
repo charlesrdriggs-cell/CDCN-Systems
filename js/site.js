@@ -124,3 +124,12 @@ const CDCN = {
     });
   }
 }
+
+/* rotating hero taglines */
+{
+  const tls = document.querySelectorAll('.rot .tl');
+  if (tls.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let i = 0;
+    setInterval(() => { tls[i].classList.remove('on'); i = (i + 1) % tls.length; tls[i].classList.add('on'); }, 4000);
+  }
+}

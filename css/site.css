@@ -226,3 +226,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--mid)}
 .site-foot .quick-foot a{color:var(--yel);white-space:nowrap}
 .plinks span{font-weight:600;min-height:44px;display:inline-flex;align-items:center;gap:6px}
 .plinks span a{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rot .tls{display:grid}
+.rot .tl{grid-area:1/1;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.rot .tl.on{opacity:1;transform:none}
+.rot .tl b{display:block}
+@media(prefers-reduced-motion:reduce){.rot .tl{transition:none;transform:none}}
