@@ -129,9 +129,12 @@ const CDCN = {
 
 /* rotating hero taglines */
 {
-  const tls = document.querySelectorAll('.rot .tl');
-  if (tls.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let i = 0;
-    setInterval(() => { tls[i].classList.remove('on'); i = (i + 1) % tls.length; tls[i].classList.add('on'); }, 4000);
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.rot').forEach(g => {
+      const tls = g.querySelectorAll('.tl');
+      if (tls.length < 2) return;
+      let i = 0;
+      setInterval(() => { tls[i].classList.remove('on'); i = (i + 1) % tls.length; tls[i].classList.add('on'); }, 4000);
+    });
   }
 }
